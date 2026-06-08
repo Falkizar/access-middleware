@@ -1,0 +1,36 @@
+# CI for @falkizar/access-middleware.
+#
+# Runs on every PR and every push to main. Required by main's branch
+# protection ruleset (status check: "test"). Keep the job name stable —
+# the ruleset references it by string.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
