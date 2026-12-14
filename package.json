@@ -1,6 +1,6 @@
 {
   "name": "@falkizar/access-middleware",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cloudflare Access JWT-verifying Pages middleware + get-identity helper for the Falkizar family hub.",
   "type": "module",
   "private": true,
